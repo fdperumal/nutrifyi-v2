@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriFYI — Nourishing people. Powering potential.</title>
+  <meta name="description" content="Science-informed nutrition and practical lifestyle support to help you turn what you know into habits that fit your real life." />
+  <meta name="theme-color" content="#6fa21d" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NutriFYI — Small steps. Big change." />
+  <meta property="og:description" content="Science-informed nutrition and practical lifestyle support for individuals and workplaces." />
+  <meta property="og:image" content="assets/hero-editorial.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="NutriFYI home">
+        <img src="assets/nutrifyi-logo.png" alt="NutriFYI" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#employers">For employers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-outline btn-sm">Get in touch</a>
+        <a href="/dashboard/" class="btn btn-primary btn-sm" id="loginBtn" data-open-login aria-haspopup="dialog" aria-controls="loginModal">Log in</a>
+      </div>
+
+      <button type="button" class="mobile-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#story">Our story</a>
+      <a href="#approach">Our approach</a>
+      <a href="#how">How it works</a>
+      <a href="#employers">For employers</a>
+      <a href="#contact">Contact</a>
+      <a href="/dashboard/" data-open-login>Client dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Intro -->
+    <section class="hero-intro" id="top">
+      <div class="container">
+        <h1>Small steps. <span class="serif">Big change.</span></h1>
+        <p class="hero-lede">
+          Science-informed nutrition and practical lifestyle support to help you turn what you know into habits that fit your real life, so you can feel better without restrictive rules or the pressure to get everything right.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-leaf">Get in touch</a>
+          <a href="#how" class="btn btn-outline">How it works</a>
+        </div>
+        <div class="hero-tagline">Nourishing people. Powering potential.</div>
+      </div>
+    </section>
+
+    <!-- Hero-First Pinned Center-Stage Bowl Assembly Runway -->
+    <section class="bowl-runway" id="bowlRunway" aria-label="Scroll-assembled balanced lunch bowl">
+      <div class="bowl-runway-sticky">
+        <div class="runway-stage-frame">
+          <div class="stage-composition">
+            <!-- Left Ingredient + Benefit Callouts -->
+            <div class="callout-col left">
+              <div class="ing-callout" data-callout="2">
+                <div class="ing-callout-tag"><span class="ing-dot"></span>01 · Foundation</div>
+                <h3>Leafy greens &amp; tricolor quinoa</h3>
+                <p>Slow-release energy, fibre &amp; everyday micronutrients</p>
+              </div>
+              <div class="ing-callout" data-callout="3">
+                <div class="ing-callout-tag"><span class="ing-dot"></span>02 · Colour &amp; crunch</div>
+                <h3>Roasted sweet potato, cucumber &amp; edamame</h3>
+                <p>Plant fibre, hydration &amp; vibrant antioxidants</p>
+              </div>
+            </div>
+
+            <!-- Center Pixel-Locked Bowl + 165 Falling WebP Sprites + Front Rim -->
+            <div class="dish-canvas" id="dishCanvas">
+              <div class="dish-bowl-group" id="dishBowlGroup">
+                <img class="dish-base-img" data-bowl="1" src="assets/bowl_side/angle-1-empty.webp" alt="Empty speckled stoneware bowl" />
+                <img class="dish-base-img" data-bowl="2" src="assets/bowl_side/angle-2-base.webp" alt="Bowl filled with leafy greens and tricolor quinoa" decoding="async" />
+                <img class="dish-base-img" data-bowl="3" src="assets/bowl_side/angle-3-veg.webp" alt="Roasted sweet potato, cucumber ribbons, and edamame added" decoding="async" />
+                <img class="dish-base-img" data-bowl="4" src="assets/bowl_side/angle-4-protein.webp" alt="Seared salmon fillet and roasted chickpeas added" decoding="async" />
+                <img class="dish-base-img" data-bowl="5" src="assets/bowl_side/angle-5-complete.webp" alt="Completed bowl with avocado, microgreens, seeds and a lemon wedge" decoding="async" />
+              </div>
+              <div class="stage-backdrop-wrap" aria-hidden="true">
+                <span class="stage-backdrop-word" data-word="0">Start</span>
+                <span class="stage-backdrop-word" data-word="1">Foundation</span>
+                <span class="stage-backdrop-word" data-word="2">Nourish</span>
+                <span class="stage-backdrop-word" data-word="3">Balance</span>
+                <span class="stage-backdrop-word" data-word="4">Complete</span>
+              </div>
+              <div class="drop-field" id="dropField" aria-hidden="true"></div>
+              <div class="dish-bowl-group dish-front" id="dishFront" aria-hidden="true">
+                <img class="front-rim" src="assets/bowl_side/front-rim.webp" alt="" />
+              </div>
+            </div>
+
+            <!-- Right Ingredient + Benefit Callouts -->
+            <div class="callout-col right">
+              <div class="ing-callout" data-callout="4">
+                <div class="ing-callout-tag"><span class="ing-dot"></span>03 · Sustained energy</div>
+                <h3>Seared salmon &amp; roasted chickpeas</h3>
+                <p>Omega-3s &amp; balanced protein for steady focus</p>
+              </div>
+              <div class="ing-callout" data-callout="5">
+                <div class="ing-callout-tag"><span class="ing-dot"></span>04 · The finishing touch</div>
+                <h3>Avocado, seeds, microgreens &amp; lemon</h3>
+                <p>Healthy fats &amp; bright everyday flavour</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress & Mobile Benefit Readout Bar -->
+          <div class="runway-footer-bar">
+            <div class="bowl-caption-text">
+              <small id="bowlStepEyebrow">Scroll to build</small>
+              <strong id="bowlStepTitle">Clean stoneware bowl</strong>
+              <span id="bowlStepBenefit">Scroll down to see how small layers build a balanced meal</span>
+            </div>
+            <div class="stage-dots" aria-hidden="true">
+              <span class="stage-dot active" data-dot="1"></span>
+              <span class="stage-dot" data-dot="2"></span>
+              <span class="stage-dot" data-dot="3"></span>
+              <span class="stage-dot" data-dot="4"></span>
+              <span class="stage-dot" data-dot="5"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Proof Mini-Cards -->
+    <section class="proof-strip">
+      <div class="container proof-grid">
+        <div class="bento-mini">
+          <strong class="serif bento-quote-title">Progress, <em>not perfection.</em></strong>
+          <p>Build on what works. That’s NutriFYI.</p>
+        </div>
+        <div class="bento-mini dark">
+          <strong>Built on experience</strong>
+          <p>Led by experienced coaches with formal nutrition training, who have supported hundreds of people to make practical, lasting changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section section-surface section-story" id="story">
+      <div class="container story-split">
+        <div class="story-media-col">
+          <div class="photo-card">
+            <img src="assets/coaching-portrait.jpg" alt="NutriFYI coaching conversation over tea in a bright studio" loading="lazy" />
+          </div>
+          <blockquote class="story-quote-card">
+            <p>“I’m tired of starting over. I just want to feel like myself again.”</p>
+          </blockquote>
+        </div>
+
+        <div class="story-prose">
+          <div class="pill-tag">Our story</div>
+          <h2>Why we created NutriFYI</h2>
+          <p>You probably already know what you should be doing: eat better, move more, sleep well, stress less.</p>
+          <p>But knowing isn’t the hard part. Doing it is. Work runs late, your family needs you, stress builds, and the plan you started with such good intentions quietly slips away. Before you know it, you’re back at square one, frustrated and wondering why you can’t just stick to it.</p>
+          <p>If that feels familiar, you’re not alone. After years of coaching people through challenges with eating habits, stress, energy, movement and self-awareness, we’ve heard the same words again and again:</p>
+          <p>Here’s what we want you to know: it’s rarely about willpower. You don’t need to try harder. You need an approach that works with your life, not against it.</p>
+          <p>That’s where we come in.</p>
+          <p>Between us, we bring years of hands-on coaching, a degree in nutrition and postgraduate training in sports nutrition. What truly drives us, though, is the human side of health: the habits, thought patterns and everyday moments that shape how we care for ourselves. We’ve walked through our own challenging seasons too, so we understand that health is rarely a straight line.</p>
+          <p>With a practical, science-informed approach, we’ll meet you where you are and help you close the gap between knowing and doing, one manageable step at a time. Our goal is to help you feel more energised, more in control and more like yourself again, without starting over every time life gets in the way.</p>
+          <div class="story-signoff">Build on what works. That’s NutriFYI.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">Our approach</div>
+          <h2>Small shifts that fit real life</h2>
+          <p>You don’t have to overhaul your life to make a meaningful difference to your health. Routines shift, bodies change, and what feels possible in one season may look different in the next.</p>
+          <p>So instead of starting from scratch, we start with you.</p>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <div class="method-img-wrap">
+              <img src="assets/food-balanced-lunch.jpg" alt="Balanced whole-food lunch plate with salmon, quinoa, roasted sweet potato, and greens" loading="lazy" />
+            </div>
+            <div class="method-body">
+              <div class="step-badge badge-slate">1</div>
+              <h3>Recognise what’s working</h3>
+              <p>The habits and strengths you already have, and can build on.</p>
+            </div>
+          </div>
+          <div class="method-card">
+            <div class="method-img-wrap">
+              <img src="assets/food-smart-snacks.jpg" alt="Healthy afternoon snacks with Greek yogurt, berries, apple, almond butter, and mint water" loading="lazy" />
+            </div>
+            <div class="method-body">
+              <div class="step-badge badge-leaf">2</div>
+              <h3>Understand what gets in the way</h3>
+              <p>The patterns, pressures and everyday moments that knock you off track.</p>
+            </div>
+          </div>
+          <div class="method-card">
+            <div class="method-img-wrap">
+              <img src="assets/food-meal-prep.jpg" alt="Fresh weekly whole-food meal prep containers with leafy greens, roasted vegetables, grains, and chickpeas" loading="lazy" />
+            </div>
+            <div class="method-body">
+              <div class="step-badge badge-sage">3</div>
+              <h3>Build from there</h3>
+              <p>Practical, manageable habits that fit the life you’re living now.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-callout">
+          Health isn’t a competition or a fixed destination. Your best will change, and that’s OK. It’s about what works for the person you are today.
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-surface" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">How it works</div>
+          <h2>Different ways to move forward</h2>
+          <p>Whether you want individual guidance, support for your workplace or the freedom to learn independently, there’s a NutriFYI option to suit you.</p>
+        </div>
+
+        <div class="finder-shell">
+          <div class="finder-options">
+            <button type="button" class="finder-opt active" data-key="coaching">
+              <div class="finder-opt-top"><small>Personal support</small></div>
+              <strong>1-on-1 Coaching Programme</strong>
+              <span>Personal support, tailored to you.</span>
+            </button>
+            <button type="button" class="finder-opt" data-key="workplace">
+              <div class="finder-opt-top"><small>For organisations</small></div>
+              <strong>Employee Wellness Programme</strong>
+              <span>Healthier habits at work and beyond.</span>
+            </button>
+            <button type="button" class="finder-opt" data-key="membership">
+              <div class="finder-opt-top">
+                <small>Self-guided</small>
+                <span class="pill-tag pill-honey pill-tag-xs">Coming soon</span>
+              </div>
+              <strong>NutriFYI Membership</strong>
+              <span>Learn at your own pace. Build a lifestyle that works for you.</span>
+            </button>
+          </div>
+
+          <div class="finder-result" id="fitResult">
+            <img class="finder-photo" src="assets/food-balanced-lunch.jpg" alt="Balanced whole-food lunch plate" loading="lazy" />
+            <div class="finder-result-body">
+              <span class="pill-tag pill-tag-compact">Personal support</span>
+              <h3>1-on-1 Coaching Programme</h3>
+              <div class="sub">Personal support, tailored to you.</div>
+              <p class="finder-result-desc">Work towards your health goals with individual guidance shaped around your needs, routines and real life. Build understanding, confidence and habits you can maintain.</p>
+              <ul>
+                <li>Personal goals and guidance</li>
+                <li>Support and accountability</li>
+                <li>Practical, sustainable habits</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-programme="1-on-1 Coaching Programme">Ask about 1-on-1 coaching →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part of NutriFYI Membership -->
+        <div class="journey-banner">
+          <div class="pill-tag pill-honey">Part of NutriFYI Membership</div>
+          <h3>A learning journey that turns knowledge into action</h3>
+          <p class="journey-banner-desc">NutriFYI membership includes a structured online learning journey that takes you from understanding the basics to applying them in everyday life, so the habits you build are ones that last.</p>
+
+          <div class="journey-overlay-grid">
+            <div class="journey-overlay-card">
+              <img src="assets/hero-editorial.jpg" alt="Whole-food breakfast bowl" loading="lazy" />
+              <div class="journey-overlay-content">
+                <div class="step-badge badge-slate">1</div>
+                <div>
+                  <strong>Learn</strong>
+                  <span>Understand the basics</span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-overlay-card">
+              <img src="assets/food-smart-snacks.jpg" alt="Healthy afternoon snacks" loading="lazy" />
+              <div class="journey-overlay-content">
+                <div class="step-badge badge-leaf">2</div>
+                <div>
+                  <strong>Apply</strong>
+                  <span>Put ideas into practice</span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-overlay-card">
+              <img src="assets/food-meal-prep.jpg" alt="Weekly whole-food meal prep" loading="lazy" />
+              <div class="journey-overlay-content">
+                <div class="step-badge badge-sage">3</div>
+                <div>
+                  <strong>Build habits</strong>
+                  <span>Make change sustainable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Employers -->
+    <section class="section" id="employers">
+      <div class="container">
+        <div class="employers-top">
+          <div>
+            <div class="pill-tag">For employers</div>
+            <h2>Healthier people. Stronger workplaces.</h2>
+            <p class="employers-copy">Demanding workloads, stress and busy lives can leave people running on empty, and it often shows in their energy, focus and wellbeing at work.</p>
+            <p class="employers-copy employers-copy-last">NutriFYI helps you create a healthier workplace by giving employees practical, science-informed nutrition and wellbeing support that fits around working life, without turning health into another task on their to-do list.</p>
+            <a href="#contact" class="btn btn-primary" data-programme="Employee Wellness Programme">Talk to us about your team</a>
+          </div>
+          <div class="photo-card">
+            <img src="assets/workplace-wellness.jpg" alt="Workplace team participating in a NutriFYI wellbeing session" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="employers-cards">
+          <div class="emp-card">
+            <h3>A benefit your people will value</h3>
+            <p>Our group-based programmes give employees a shared space to learn, build healthier habits and support one another. It’s a meaningful way to show your team that their wellbeing matters, and to make healthy choices part of everyday workplace culture.</p>
+          </div>
+          <div class="emp-card">
+            <h3>What we focus on</h3>
+            <ul>
+              <li>Nutrition awareness</li>
+              <li>Energy and movement</li>
+              <li>Stress and everyday habits</li>
+              <li>Confidence and consistency</li>
+            </ul>
+          </div>
+          <div class="emp-card">
+            <h3>Built on experience</h3>
+            <p>Led by experienced coaches with formal nutrition training, who have supported hundreds of people to make practical, lasting changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completed Bowl Callback right before Contact -->
+    <section class="finale-section" id="mealFinale">
+      <div class="container finale-inner">
+        <div class="finale-dish-stage" id="finaleDishStage">
+          <div class="finale-watermark" aria-hidden="true">Small steps. Big change.</div>
+          <img src="assets/bowl_side/angle-5-complete.webp" alt="Completed balanced whole-food lunch bowl" loading="lazy" />
+        </div>
+        <h2 class="finale-title">Build on what works. <em>That’s NutriFYI.</em></h2>
+        <p class="finale-sub">Nourishing people. Powering potential.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Let’s talk about your wellbeing</h2>
+            <p class="contact-intro">Whether you’re looking for support for yourself, already part of the programme, or exploring NutriFYI for your workplace, we’d love to hear from you. We’ll reply within one working day.</p>
+            <div class="contact-channels">
+              <a href="mailto:hello@nutrifyi.co.za" class="btn btn-leaf btn-channel">
+                <span>hello@nutrifyi.co.za</span><span>→</span>
+              </a>
+              <a href="https://wa.me/27615337941" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <span>WhatsApp +27 61 533 7941</span><span>→</span>
+              </a>
+            </div>
+            <p class="contact-footnote">Already a client? <a href="/dashboard/" class="form-status-link" data-open-login>Open your NutriFYI dashboard →</a></p>
+          </div>
+
+          <div class="contact-form">
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="subject" value="New NutriFYI enquiry from %{formName} (%{submissionId})" />
+              <p class="sr-only" aria-hidden="true">
+                <label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
+
+              <div class="field">
+                <label for="programme">Programme</label>
+                <select id="programme" name="programme">
+                  <option value="1-on-1 Coaching Programme">1-on-1 Coaching Programme</option>
+                  <option value="Employee Wellness Programme">Employee Wellness Programme</option>
+                  <option value="NutriFYI Membership">NutriFYI Membership</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="3" maxlength="2000"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Get in touch</button>
+            </form>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fyi-bar">
+    <div class="badge-slate"></div>
+    <div class="badge-leaf"></div>
+    <div class="badge-sage"></div>
+  </div>
+  <footer>
+    <div class="container footer-flex">
+      <div class="footer-brand">
+        <img src="assets/nutrifyi-logo.png" alt="NutriFYI" />
+        <em class="serif">Nourishing people. Powering potential.</em>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:hello@nutrifyi.co.za">hello@nutrifyi.co.za</a>
+        <a href="https://wa.me/27615337941" target="_blank" rel="noopener noreferrer">WhatsApp +27 61 533 7941</a>
+        <span>© 2026 NutriFYI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo Login Modal (Option A — Clean Editorial Card) -->
+  <div class="login-modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="login-modal-card">
+      <div class="fyi-bar" aria-hidden="true">
+        <div class="badge-slate"></div>
+        <div class="badge-leaf"></div>
+        <div class="badge-sage"></div>
+      </div>
+
+      <button type="button" class="login-modal-close" id="loginModalClose" aria-label="Close login modal">×</button>
+
+      <div class="login-modal-body">
+        <div class="login-modal-head">
+          <img class="login-modal-logo" src="assets/nutrifyi-logo.png" alt="NutriFYI" />
+          <span class="pill-tag pill-tag-compact">Client Portal Demo</span>
+          <h2 id="loginModalTitle">Welcome <em>back.</em></h2>
+          <p>Sign in with the demo email below, or jump straight in to explore the NutriFYI client dashboard.</p>
+        </div>
+
+        <form id="demoLoginForm" novalidate>
+          <div class="login-modal-field">
+            <label for="demoLoginEmail">
+              <span>Email address</span>
+              <span class="login-prefill-hint">Demo pre-filled</span>
+            </label>
+            <input
+              class="login-modal-input"
+              id="demoLoginEmail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              value="sarah.miller@nutrifyi.co.za"
+              required
+            />
+            <span class="login-modal-error" id="demoLoginError" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="demoLoginSubmit">Sign in to dashboard →</button>
+        </form>
+
+        <div class="login-modal-divider">or one-click demo access</div>
+
+        <button type="button" class="login-quick-btn" id="demoQuickBtn">
+          <span class="login-quick-left">
+            <img class="login-quick-avatar" src="assets/coaching-portrait.jpg" alt="Sarah Miller" />
+            <span class="login-quick-text">
+              <strong>Try Demo as Sarah Miller</strong>
+              <span>1-on-1 Coaching · Interactive preview</span>
+            </span>
+          </span>
+          <span class="login-quick-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="login-modal-footer">
+          Interactive demo — no password needed. <a href="#contact" id="loginModalContactLink">Not a client yet?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2027 New Year Promotional Popup (Option A — Diagonal Editorial Split) -->
+  <div class="promo-modal-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle" aria-hidden="true">
+    <div class="promo-modal-card" id="promoModalCard" tabindex="-1">
+      <button type="button" class="promo-modal-close" id="promoModalClose" aria-label="Close 2027 programme popup">×</button>
+
+      <div class="promo-modal-content">
+        <div class="promo-modal-head-row">
+          <span class="promo-modal-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <h2 id="promoModalTitle">Make 2027 the year healthy habits <em>stick.</em></h2>
+        </div>
+
+        <p class="promo-modal-lead">
+          Skip the all-or-nothing January reset. Join our 2027 1-on-1 Coaching Programme and build practical nutrition habits around your real life.
+        </p>
+
+        <div class="promo-modal-callout">
+          <strong>2027 Coaching Intake Open:</strong> Personal goals, science-informed guidance, and steady accountability — without restrictive rules or guilt.
+        </div>
+
+        <div class="promo-modal-actions">
+          <a href="#contact" class="btn btn-primary" id="promoModalCta" data-programme="1-on-1 Coaching Programme">Start your 2027 plan →</a>
+          <button type="button" class="promo-modal-dismiss" id="promoModalDismiss">Maybe later</button>
+        </div>
+      </div>
+
+      <div class="promo-modal-media">
+        <img src="assets/hero-editorial.jpg" alt="Balanced whole-food breakfast bowl in bright morning light" loading="lazy" />
+        <span class="promo-modal-year-badge">2027 Intake</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1318,56 +1318,67 @@ body { overflow-x: clip; }
   pointer-events: none; user-select: none;
 }
 
-/* Option 1: Subtle Inline Bowl-Stage Preloader */
-.bowl-loader {
-  position: absolute;
+/* Full-Screen Branded Preloader (scroll-locked until bowl atlas & stages decode) */
+body.is-loading {
+  overflow: hidden;
+}
+.page-loader {
+  position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: opacity 0.45s var(--ease), visibility 0.45s;
+  background: #ffffff;
+  padding: 28px;
+  transition: opacity 0.55s var(--ease), visibility 0.55s;
 }
-.bowl-loader.ready {
+.page-loader.ready {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.bowl-loader-card {
+.page-loader-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 16px 24px;
-  border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(19, 34, 28, 0.08);
-  min-width: 210px;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
 }
-.bowl-loader-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--ink);
+.page-loader-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+  margin-bottom: 12px;
 }
-.bowl-loader-track {
+.page-loader-tagline {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.page-loader-track {
   width: 100%;
   height: 5px;
   border-radius: 999px;
   background: var(--surface-2);
   overflow: hidden;
+  margin-bottom: 10px;
 }
-.bowl-loader-fill {
+.page-loader-fill {
   height: 100%;
   width: 100%;
   transform-origin: left center;
-  transform: scaleX(0.08);
+  transform: scaleX(0.06);
   background: linear-gradient(90deg, var(--slate) 0%, var(--leaf) 55%, var(--sage) 100%);
-  transition: transform 0.2s ease-out;
+  transition: transform 0.25s ease-out;
+}
+.page-loader-status {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .runway-footer-bar {

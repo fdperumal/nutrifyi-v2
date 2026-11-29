@@ -1306,22 +1306,68 @@ body { overflow-x: clip; }
 }
 .stage-backdrop-word[data-word="0"] { opacity: 1; }
 
-.drop-field { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.drop-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 4; pointer-events: none;
+  filter: contrast(1.06) saturate(1.1) brightness(1.02);
+}
 .dish-front { z-index: 5; pointer-events: none; }
 .front-rim {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   filter: contrast(1.06) saturate(1.1) brightness(1.02);
   pointer-events: none; user-select: none;
 }
-.drop-shadow {
-  position: absolute; height: 3.2%; border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(70, 45, 20, 0.55) 0%, rgba(70, 45, 20, 0) 70%);
-  filter: blur(2px); opacity: 0; pointer-events: none;
+
+/* Option 1: Subtle Inline Bowl-Stage Preloader */
+.bowl-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
 }
-.drop-piece {
-  position: absolute; height: auto; pointer-events: none; user-select: none;
-  filter: contrast(1.06) saturate(1.1) brightness(1.02);
-  will-change: transform, opacity; opacity: 0;
+.bowl-loader.ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bowl-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(19, 34, 28, 0.08);
+  min-width: 210px;
+}
+.bowl-loader-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.bowl-loader-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.bowl-loader-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  background: linear-gradient(90deg, var(--slate) 0%, var(--leaf) 55%, var(--sage) 100%);
+  transition: transform 0.2s ease-out;
 }
 
 .runway-footer-bar {

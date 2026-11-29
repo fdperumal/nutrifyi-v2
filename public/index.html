@@ -106,9 +106,15 @@
                 <span class="stage-backdrop-word" data-word="3">Balance</span>
                 <span class="stage-backdrop-word" data-word="4">Complete</span>
               </div>
-              <div class="drop-field" id="dropField" aria-hidden="true"></div>
+              <canvas class="drop-canvas" id="dropCanvas" aria-hidden="true"></canvas>
               <div class="dish-bowl-group dish-front" id="dishFront" aria-hidden="true">
                 <img class="front-rim" src="assets/bowl_side/front-rim.webp" alt="" />
+              </div>
+              <div class="bowl-loader" id="bowlLoader" role="status" aria-live="polite">
+                <div class="bowl-loader-card">
+                  <span class="bowl-loader-label">Preparing your bowl…</span>
+                  <div class="bowl-loader-track"><div class="bowl-loader-fill" id="bowlLoaderFill"></div></div>
+                </div>
               </div>
             </div>
 

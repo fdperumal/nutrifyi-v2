@@ -250,41 +250,83 @@
           <p>Whether you want individual guidance, support for your workplace or the freedom to learn independently, there’s a NutriFYI option to suit you.</p>
         </div>
 
-        <div class="finder-shell">
-          <div class="finder-options">
-            <button type="button" class="finder-opt active" data-key="coaching">
-              <div class="finder-opt-top"><small>Personal support</small></div>
-              <strong>1-on-1 Coaching Programme</strong>
-              <span>Personal support, tailored to you.</span>
-            </button>
-            <button type="button" class="finder-opt" data-key="workplace">
-              <div class="finder-opt-top"><small>For organisations</small></div>
-              <strong>Employee Wellness Programme</strong>
-              <span>Healthier habits at work and beyond.</span>
-            </button>
-            <button type="button" class="finder-opt" data-key="membership">
-              <div class="finder-opt-top">
-                <small>Self-guided</small>
-                <span class="pill-tag pill-honey pill-tag-xs">Coming soon</span>
+        <div class="finder-runway" id="finderRunway">
+          <div class="finder-sticky">
+            <div class="finder-shell">
+              <div class="finder-options" role="tablist" aria-label="NutriFYI programmes">
+                <button type="button" class="finder-opt active" data-key="coaching" role="tab" aria-selected="true">
+                  <div class="finder-opt-top"><small>Personal support</small></div>
+                  <strong>1-on-1 Coaching Programme</strong>
+                  <span>Personal support, tailored to you.</span>
+                  <span class="finder-opt-bar" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="finder-opt" data-key="workplace" role="tab" aria-selected="false">
+                  <div class="finder-opt-top"><small>For organisations</small></div>
+                  <strong>Employee Wellness Programme</strong>
+                  <span>Healthier habits at work and beyond.</span>
+                  <span class="finder-opt-bar" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="finder-opt" data-key="membership" role="tab" aria-selected="false">
+                  <div class="finder-opt-top">
+                    <small>Self-guided</small>
+                    <span class="pill-tag pill-honey pill-tag-xs">Coming soon</span>
+                  </div>
+                  <strong>NutriFYI Membership</strong>
+                  <span>Learn at your own pace. Build a lifestyle that works for you.</span>
+                  <span class="finder-opt-bar" aria-hidden="true"></span>
+                </button>
               </div>
-              <strong>NutriFYI Membership</strong>
-              <span>Learn at your own pace. Build a lifestyle that works for you.</span>
-            </button>
-          </div>
 
-          <div class="finder-result" id="fitResult">
-            <img class="finder-photo" src="assets/food-balanced-lunch.webp" alt="Balanced whole-food lunch plate" loading="lazy" />
-            <div class="finder-result-body">
-              <span class="pill-tag pill-tag-compact">Personal support</span>
-              <h3>1-on-1 Coaching Programme</h3>
-              <div class="sub">Personal support, tailored to you.</div>
-              <p class="finder-result-desc">Work towards your health goals with individual guidance shaped around your needs, routines and real life. Build understanding, confidence and habits you can maintain.</p>
-              <ul>
-                <li>Personal goals and guidance</li>
-                <li>Support and accountability</li>
-                <li>Practical, sustainable habits</li>
-              </ul>
-              <a href="#contact" class="btn btn-primary" data-programme="1-on-1 Coaching Programme">Ask about 1-on-1 coaching →</a>
+              <div class="finder-result" id="fitResult">
+                <article class="finder-panel active" data-panel="coaching" role="tabpanel">
+                  <img class="finder-photo" src="assets/food-balanced-lunch.webp" alt="Balanced whole-food lunch plate" loading="lazy" />
+                  <div class="finder-result-body">
+                    <span class="pill-tag pill-tag-compact">Personal support</span>
+                    <h3>1-on-1 Coaching Programme</h3>
+                    <div class="sub">Personal support, tailored to you.</div>
+                    <p class="finder-result-desc">Work towards your health goals with individual guidance shaped around your needs, routines and real life. Build understanding, confidence and habits you can maintain.</p>
+                    <ul>
+                      <li>Personal goals and guidance</li>
+                      <li>Support and accountability</li>
+                      <li>Practical, sustainable habits</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" data-programme="1-on-1 Coaching Programme">Ask about 1-on-1 coaching →</a>
+                  </div>
+                </article>
+
+                <article class="finder-panel" data-panel="workplace" role="tabpanel">
+                  <img class="finder-photo" src="assets/workplace-wellness.webp" alt="Workplace team enjoying a NutriFYI wellbeing session" loading="lazy" />
+                  <div class="finder-result-body">
+                    <span class="pill-tag pill-tag-compact">For organisations</span>
+                    <h3>Employee Wellness Programme</h3>
+                    <div class="sub">Healthier habits at work and beyond.</div>
+                    <p class="finder-result-desc">Give your people practical, science-informed nutrition and wellbeing support that fits around working life and helps make healthier choices feel more achievable.</p>
+                    <ul>
+                      <li>Employee wellbeing and awareness</li>
+                      <li>Healthier everyday routines</li>
+                      <li>Practical behaviour change</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" data-programme="Employee Wellness Programme">Explore workplace support →</a>
+                  </div>
+                </article>
+
+                <article class="finder-panel" data-panel="membership" role="tabpanel">
+                  <img class="finder-photo" src="assets/food-meal-prep.webp" alt="Fresh weekly whole-food meal prep containers" loading="lazy" />
+                  <div class="finder-result-body">
+                    <span class="pill-tag pill-tag-compact">Self-guided</span>
+                    <span class="pill-tag pill-honey pill-tag-compact pill-tag-inline">Coming soon</span>
+                    <h3>NutriFYI Membership</h3>
+                    <div class="sub">Learn at your own pace. Build a lifestyle that works for you.</div>
+                    <p class="finder-result-desc">For people who want to feel better in everyday life, not just eat better. Explore nutrition, movement, stress, energy and mindset in your own time, with practical guidance you can return to whenever you need it.</p>
+                    <ul>
+                      <li>Learn at your own pace</li>
+                      <li>Nutrition, movement and mindset</li>
+                      <li>Small steps that fit your life</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" data-programme="NutriFYI Membership">Ask about membership →</a>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
         </div>

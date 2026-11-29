@@ -260,61 +260,13 @@
     });
   }
 
-  // Interactive "How it works" programme selector
-  const programmes = {
-    coaching: {
-      img: 'assets/food-balanced-lunch.webp',
-      alt: 'Balanced whole-food lunch plate',
-      tag: 'Personal support',
-      badge: '',
-      title: '1-on-1 Coaching Programme',
-      sub: 'Personal support, tailored to you.',
-      desc: 'Work towards your health goals with individual guidance shaped around your needs, routines and real life. Build understanding, confidence and habits you can maintain.',
-      bullets: [
-        'Personal goals and guidance',
-        'Support and accountability',
-        'Practical, sustainable habits'
-      ],
-      cta: 'Ask about 1-on-1 coaching →',
-      value: '1-on-1 Coaching Programme'
-    },
-    workplace: {
-      img: 'assets/workplace-wellness.webp',
-      alt: 'Workplace team enjoying a NutriFYI wellbeing session',
-      tag: 'For organisations',
-      badge: '',
-      title: 'Employee Wellness Programme',
-      sub: 'Healthier habits at work and beyond.',
-      desc: 'Give your people practical, science-informed nutrition and wellbeing support that fits around working life and helps make healthier choices feel more achievable.',
-      bullets: [
-        'Employee wellbeing and awareness',
-        'Healthier everyday routines',
-        'Practical behaviour change'
-      ],
-      cta: 'Explore workplace support →',
-      value: 'Employee Wellness Programme'
-    },
-    membership: {
-      img: 'assets/food-meal-prep.webp',
-      alt: 'Fresh weekly whole-food meal prep containers',
-      tag: 'Self-guided',
-      badge: '',
-      title: 'NutriFYI Membership',
-      comingSoon: true,
-      sub: 'Learn at your own pace. Build a lifestyle that works for you.',
-      desc: 'For people who want to feel better in everyday life, not just eat better. Explore nutrition, movement, stress, energy and mindset in your own time, with practical guidance you can return to whenever you need it.',
-      bullets: [
-        'Learn at your own pace',
-        'Nutrition, movement and mindset',
-        'Small steps that fit your life'
-      ],
-      cta: 'Ask about membership →',
-      value: 'NutriFYI Membership'
-    }
-  };
-
-  const fitResult = document.getElementById('fitResult');
+  // Interactive + Scroll-Synced "How it works" programme selector (Option D Hybrid)
   const programmeSelect = document.getElementById('programme');
+  const finderRunway = document.getElementById('finderRunway');
+  const finderOpts = Array.from(document.querySelectorAll('.finder-opt'));
+  const finderPanels = Array.from(document.querySelectorAll('.finder-panel'));
+  const finderKeys = ['coaching', 'workplace', 'membership'];
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-programme]');
@@ -323,69 +275,70 @@
     }
   });
 
-  function renderProgrammeCard(d) {
-    const img = document.createElement('img');
-    img.className = 'finder-photo';
-    img.src = d.img;
-    img.alt = d.alt;
+  if (finderOpts.length && finderPanels.length) {
+    let activeKey = 'coaching';
+    let userLocked = false;
+    let finderTicking = false;
 
-    const body = document.createElement('div');
-    body.className = 'finder-result-body';
+    const setActiveProgramme = (key, progressFill = 1) => {
+      if (key !== activeKey) {
+        activeKey = key;
+        finderOpts.forEach((b) => {
+          const isMatch = b.dataset.key === key;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', String(isMatch));
+          const bar = b.querySelector('.finder-opt-bar');
+          if (bar && !isMatch) bar.style.transform = 'scaleX(0)';
+        });
+        finderPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.dataset.panel === key);
+        });
+      }
+      const activeBtn = finderOpts.find((b) => b.dataset.key === key);
+      const bar = activeBtn ? activeBtn.querySelector('.finder-opt-bar') : null;
+      if (bar) bar.style.transform = `scaleX(${Math.max(0.05, Math.min(1, progressFill)).toFixed(3)})`;
+    };
 
-    const tag = document.createElement('span');
-    tag.className = 'pill-tag pill-tag-compact';
-    tag.textContent = d.tag;
-    body.appendChild(tag);
-
-    const badge = document.createElement('span');
-    badge.className = 'pill-tag pill-honey pill-tag-compact pill-tag-inline';
-    badge.textContent = 'Coming soon';
-    if (!d.comingSoon) badge.classList.add('hidden');
-    body.appendChild(badge);
-
-    const heading = document.createElement('h3');
-    heading.textContent = d.title;
-    body.appendChild(heading);
-
-    const sub = document.createElement('div');
-    sub.className = 'sub';
-    sub.textContent = d.sub;
-    body.appendChild(sub);
-
-    const desc = document.createElement('p');
-    desc.className = 'finder-result-desc';
-    desc.textContent = d.desc;
-    body.appendChild(desc);
-
-    const ul = document.createElement('ul');
-    d.bullets.forEach((item) => {
-      const li = document.createElement('li');
-      li.textContent = item;
-      ul.appendChild(li);
+    finderOpts.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (!key) return;
+        userLocked = true;
+        setActiveProgramme(key, 1);
+      });
     });
-    body.appendChild(ul);
 
-    const cta = document.createElement('a');
-    cta.href = '#contact';
-    cta.className = 'btn btn-primary';
-    cta.dataset.programme = d.value;
-    cta.textContent = d.cta;
-    body.appendChild(cta);
+    const syncFinderOnScroll = () => {
+      if (!finderRunway || prefersReduced || window.innerWidth <= 960) return;
+      const rect = finderRunway.getBoundingClientRect();
+      // Unlock click override once the visitor scrolls completely past the section
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        userLocked = false;
+        return;
+      }
+      if (userLocked) return;
 
-    fitResult.replaceChildren(img, body);
+      const travel = Math.max(1, finderRunway.offsetHeight - window.innerHeight * 0.85);
+      const pct = Math.min(1, Math.max(0, (96 - rect.top) / travel));
+      const idx = pct < 0.34 ? 0 : pct < 0.68 ? 1 : 2;
+      const segStart = idx === 0 ? 0 : idx === 1 ? 0.34 : 0.68;
+      const segLen = idx === 0 ? 0.34 : idx === 1 ? 0.34 : 0.32;
+      const segPct = Math.min(1, Math.max(0, (pct - segStart) / segLen));
+      setActiveProgramme(finderKeys[idx], segPct);
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!finderTicking) {
+        requestAnimationFrame(() => {
+          syncFinderOnScroll();
+          finderTicking = false;
+        });
+        finderTicking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', syncFinderOnScroll, { passive: true });
+    syncFinderOnScroll();
   }
-
-  document.querySelectorAll('.finder-opt').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.key;
-      const d = programmes[key];
-      if (!d || !fitResult) return;
-
-      document.querySelectorAll('.finder-opt').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProgrammeCard(d);
-    });
-  });
 
   // Netlify Forms AJAX submission (with graceful mailto fallback when tested locally)
   const form = document.getElementById('contactForm');

@@ -263,7 +263,7 @@
   // Interactive "How it works" programme selector
   const programmes = {
     coaching: {
-      img: 'assets/food-balanced-lunch.jpg',
+      img: 'assets/food-balanced-lunch.webp',
       alt: 'Balanced whole-food lunch plate',
       tag: 'Personal support',
       badge: '',
@@ -279,7 +279,7 @@
       value: '1-on-1 Coaching Programme'
     },
     workplace: {
-      img: 'assets/workplace-wellness.jpg',
+      img: 'assets/workplace-wellness.webp',
       alt: 'Workplace team enjoying a NutriFYI wellbeing session',
       tag: 'For organisations',
       badge: '',
@@ -295,7 +295,7 @@
       value: 'Employee Wellness Programme'
     },
     membership: {
-      img: 'assets/food-meal-prep.jpg',
+      img: 'assets/food-meal-prep.webp',
       alt: 'Fresh weekly whole-food meal prep containers',
       tag: 'Self-guided',
       badge: '',
@@ -479,11 +479,30 @@
     const atlasImg = new Image();
     let atlasReady = false;   // decoded and drawable
     let atlasFailed = false;  // error or timed out: fall back to the photo cross-fade only
-    let catchingUp = false;
+    let catchingUp = false;   // replaying drops to catch up after a hold
+    let photosExpired = false; // last-resort: stop waiting for stage photos after PHOTO_TIMEOUT
     let shownS = 0;           // stage progress actually displayed (0..4)
     let lastFrameTime = 0;
+    let lastTargetS = 0;
     const CATCH_UP_RATE = 1.1;     // stages per second while replaying drops after a late sheet
-    const ATLAS_TIMEOUT = 20000;   // after this, stop waiting and show the photo cross-fade
+    const ATLAS_TIMEOUT = 20000;   // after this, stop waiting for the sprite sheet (photos only)
+    const PHOTO_TIMEOUT = 60000;   // after this, stop waiting for stage photos too
+
+    // A stage photo counts as ready once it has loaded (or failed, so we never wait forever)
+    const photoOk = (img) => !img || img.dataset.failed === '1' || (img.complete && img.naturalWidth > 0 && !img.hasAttribute('data-src'));
+    [bowls[0], bowls[1], bowls[2], bowls[3]].forEach((img) => {
+      if (!img) return;
+      img.addEventListener('load', () => requestFrame());
+      img.addEventListener('error', () => { img.dataset.failed = '1'; requestFrame(); });
+    });
+    // Highest stage the bowl may show: needs the sprite sheet (or its fallback) and every photo up to that stage
+    function stageLimit() {
+      if (reduced || photosExpired) return 4;
+      if (!atlasReady && !atlasFailed) return 0;
+      let k = 0;
+      for (let i = 0; i < 4; i++) { if (photoOk(bowls[i])) k = i + 1; else break; }
+      return k;
+    }
 
     // Stage 3-5 photos wait until the sprite sheet is in, so they don't compete with it for bandwidth
     function loadLaterPhotos() {
@@ -502,7 +521,6 @@
       if (atlasReady || atlasFailed) return;
       if (!atlasImg.naturalWidth) { onAtlasFailed(); return; }
       atlasReady = true;
-      catchingUp = true;
       loadLaterPhotos();
       setWaiting(false);
       requestFrame();
@@ -511,7 +529,6 @@
     function onAtlasFailed() {
       if (atlasReady || atlasFailed) return;
       atlasFailed = true;
-      catchingUp = false;
       loadLaterPhotos();
       setWaiting(false);
       requestFrame();
@@ -529,6 +546,7 @@
       atlasImg.addEventListener('error', onAtlasFailed, { once: true });
       atlasImg.src = ATLAS_SRC;
       window.setTimeout(onAtlasFailed, ATLAS_TIMEOUT);
+      window.setTimeout(() => { photosExpired = true; requestFrame(); }, PHOTO_TIMEOUT);
     }
 
     const callouts = Array.from(document.querySelectorAll('.ing-callout'));
@@ -593,23 +611,26 @@
       const travel = Math.max(1, bowlRunway.offsetHeight - window.innerHeight);
       const pct = clamp(-rect.top / travel);
       const targetS = clamp(pct / 0.93) * 4;
+      lastTargetS = targetS;
 
       // Decide which stage progress to show
       const time = typeof now === 'number' ? now : performance.now();
       const dt = lastFrameTime ? Math.min(0.1, (time - lastFrameTime) / 1000) : 0;
       lastFrameTime = time;
-      const waiting = !reduced && !atlasReady && !atlasFailed;
-      if (waiting) {
-        // hold the stage the visitor is on (photos and drops stay in sync), never run ahead empty
-        shownS = Math.min(shownS, targetS);
-        setWaiting(targetS > shownS + 0.02 && rect.bottom > 0 && rect.top < window.innerHeight);
-      } else if (catchingUp && targetS > shownS) {
-        shownS = Math.min(targetS, shownS + CATCH_UP_RATE * dt);
-        if (targetS - shownS < 0.005) catchingUp = false;
+      // Never run ahead of what has downloaded: hold at the last ready stage, then replay forward
+      const limit = stageLimit();
+      const desired = Math.min(targetS, limit);
+      const held = targetS > limit + 0.001;
+      if (held) catchingUp = true;
+      if (desired <= shownS) {
+        shownS = desired;
+      } else if (catchingUp) {
+        shownS = Math.min(desired, shownS + CATCH_UP_RATE * dt);
       } else {
-        shownS = targetS;
-        catchingUp = false;
+        shownS = desired;
       }
+      if (!held && desired - shownS < 0.005) catchingUp = false;
+      setWaiting(held && rect.bottom > 0 && rect.top < window.innerHeight);
       const s = shownS;
 
       const ts = [0, 1, 2, 3].map(i => clamp(s - i));
@@ -767,7 +788,7 @@
       requestAnimationFrame((now) => {
         ticking = false;
         renderFrame(now);
-        if (catchingUp) requestFrame(); // keep playing the drops until we reach the scroll position
+        if (catchingUp && shownS < Math.min(lastTargetS, stageLimit()) - 0.001) requestFrame(); // keep replaying until we catch up
       });
     }
     const onScroll = requestFrame;

@@ -15,18 +15,12 @@
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
+  <!-- Bowl animation: fetch the falling-ingredient sprite sheet first, alongside the opening photos -->
+  <link rel="preload" as="image" href="assets/bowl_side/items-atlas.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/bowl_side/angle-1-empty.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/bowl_side/angle-2-base.webp" type="image/webp" />
 </head>
-<body class="is-loading">
-  <!-- Full-Screen Branded Preloader (unlocks once bowl atlas & stages decode) -->
-  <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
-    <div class="page-loader-inner">
-      <img class="page-loader-logo" src="assets/nutrifyi-logo.png" alt="NutriFYI" />
-      <p class="page-loader-tagline serif">Nourishing people. Powering potential.</p>
-      <div class="page-loader-track"><div class="page-loader-fill" id="pageLoaderFill"></div></div>
-      <span class="page-loader-status" id="pageLoaderStatus">Preparing your bowl… 0%</span>
-    </div>
-  </div>
-
+<body>
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-fill" id="scrollProgress"></div>
   </div>
@@ -105,9 +99,9 @@
               <div class="dish-bowl-group" id="dishBowlGroup">
                 <img class="dish-base-img" data-bowl="1" src="assets/bowl_side/angle-1-empty.webp" alt="Empty speckled stoneware bowl" />
                 <img class="dish-base-img" data-bowl="2" src="assets/bowl_side/angle-2-base.webp" alt="Bowl filled with leafy greens and tricolor quinoa" decoding="async" />
-                <img class="dish-base-img" data-bowl="3" src="assets/bowl_side/angle-3-veg.webp" alt="Roasted sweet potato, cucumber ribbons, and edamame added" decoding="async" />
-                <img class="dish-base-img" data-bowl="4" src="assets/bowl_side/angle-4-protein.webp" alt="Seared salmon fillet and roasted chickpeas added" decoding="async" />
-                <img class="dish-base-img" data-bowl="5" src="assets/bowl_side/angle-5-complete.webp" alt="Completed bowl with avocado, microgreens, seeds and a lemon wedge" decoding="async" />
+                <img class="dish-base-img" data-bowl="3" data-src="assets/bowl_side/angle-3-veg.webp" alt="Roasted sweet potato, cucumber ribbons, and edamame added" decoding="async" />
+                <img class="dish-base-img" data-bowl="4" data-src="assets/bowl_side/angle-4-protein.webp" alt="Seared salmon fillet and roasted chickpeas added" decoding="async" />
+                <img class="dish-base-img" data-bowl="5" data-src="assets/bowl_side/angle-5-complete.webp" alt="Completed bowl with avocado, microgreens, seeds and a lemon wedge" decoding="async" />
               </div>
               <div class="stage-backdrop-wrap" aria-hidden="true">
                 <span class="stage-backdrop-word" data-word="0">Start</span>
@@ -117,6 +111,7 @@
                 <span class="stage-backdrop-word" data-word="4">Complete</span>
               </div>
               <canvas class="drop-canvas" id="dropCanvas" aria-hidden="true"></canvas>
+              <div class="bowl-loader" id="bowlLoader" aria-hidden="true"><span class="bowl-loader-spin"></span><span>Preparing your bowl…</span></div>
               <div class="dish-bowl-group dish-front" id="dishFront" aria-hidden="true">
                 <img class="front-rim" src="assets/bowl_side/front-rim.webp" alt="" />
               </div>

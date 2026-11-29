@@ -145,18 +145,18 @@
     }
   }
 
-  // 2027 New Year Promotional Popup (appears after 6 seconds, once per session)
+  // 2027 New Year Promotional Popup (appears once per session when scrolling to #approach — "Small shifts that fit real life")
   const promoModal = document.getElementById('promoModal');
   const promoModalCard = document.getElementById('promoModalCard');
   const promoModalClose = document.getElementById('promoModalClose');
   const promoModalDismiss = document.getElementById('promoModalDismiss');
   const promoModalCta = document.getElementById('promoModalCta');
+  const promoTriggerSection = document.getElementById('approach');
 
   if (promoModal) {
-    const PROMO_DELAY_MS = 6000;
     const PROMO_SESSION_KEY = 'nutrifyi_promo_2027_dismissed';
     let promoLastFocused = null;
-    let promoTimerId = null;
+    let promoObserver = null;
 
     const isPromoDismissed = () => {
       try {
@@ -192,9 +192,9 @@
 
     const closePromoModal = (restoreFocus = true) => {
       markPromoDismissed();
-      if (promoTimerId) {
-        window.clearTimeout(promoTimerId);
-        promoTimerId = null;
+      if (promoObserver) {
+        promoObserver.disconnect();
+        promoObserver = null;
       }
       if (!promoModal.classList.contains('open')) return;
       promoModal.classList.remove('open');
@@ -207,8 +207,19 @@
       }
     };
 
-    if (!isPromoDismissed()) {
-      promoTimerId = window.setTimeout(openPromoModal, PROMO_DELAY_MS);
+    if (!isPromoDismissed() && promoTriggerSection && 'IntersectionObserver' in window) {
+      promoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            openPromoModal();
+            if (promoObserver) {
+              promoObserver.disconnect();
+              promoObserver = null;
+            }
+          }
+        });
+      }, { threshold: 0.2 });
+      promoObserver.observe(promoTriggerSection);
     }
 
     if (promoModalClose) {
